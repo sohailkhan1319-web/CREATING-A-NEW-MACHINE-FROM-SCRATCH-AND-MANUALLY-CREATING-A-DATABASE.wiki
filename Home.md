@@ -14,3 +14,10 @@
 <img width="786" height="515" alt="Capture5" src="https://github.com/user-attachments/assets/d19a19a2-cabe-46f0-860d-104af4acab13" />
 
 <img width="1440" height="853" alt="Capture6" src="https://github.com/user-attachments/assets/9832e79d-86c0-485a-b47a-fafdf5bb7152" />
+
+
+                                                ORACLE LINUX SOFTWARE (OS SOFTWARE) INSTALLATION (MACHINE LEVEL)
+
+
+
+
