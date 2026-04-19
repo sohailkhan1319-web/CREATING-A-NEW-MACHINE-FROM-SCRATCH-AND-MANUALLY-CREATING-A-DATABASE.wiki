@@ -49,5 +49,6 @@
 
 <img width="1344" height="705" alt="Capture19" src="https://github.com/user-attachments/assets/fe384707-5da8-4157-86e5-9dfaf4a8f994" />
 
+<img width="1440" height="298" alt="Capture20" src="https://github.com/user-attachments/assets/a67c232c-2c36-4100-9a43-b9cfe38200e1" />
 
 
