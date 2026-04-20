@@ -51,4 +51,26 @@
 
 <img width="1440" height="298" alt="Capture20" src="https://github.com/user-attachments/assets/a67c232c-2c36-4100-9a43-b9cfe38200e1" />
 
+******************************************************ORACLE LINUX SERVER LEVEL APLICATION SOFTWARE******************************************************
 
+<img width="1376" height="521" alt="Capture1" src="https://github.com/user-attachments/assets/b3edd0a1-d892-4aea-a80a-f6458c65ac99" />
+
+<img width="1377" height="536" alt="Capture2" src="https://github.com/user-attachments/assets/6088d09b-2ada-4491-8b74-d40049e8e03e" />
+
+<img width="1487" height="462" alt="Capture3" src="https://github.com/user-attachments/assets/7c0c0fdc-00a6-4e1d-9f79-169c6593e939" />
+
+<img width="1403" height="562" alt="Capture5" src="https://github.com/user-attachments/assets/c7562fba-5c3c-4458-ad42-98c66342d14f" />
+
+<img width="1435" height="598" alt="Capture7" src="https://github.com/user-attachments/assets/f617e17f-ae8c-4b26-aab7-9a0737a47ec5" />
+
+<img width="589" height="69" alt="Capture8" src="https://github.com/user-attachments/assets/77f19ec6-aa51-4198-a311-b1bc1472d552" />
+
+<img width="959" height="639" alt="Capture9" src="https://github.com/user-attachments/assets/5126cb5d-aad1-4d0c-af45-a376edf53dad" />
+
+<img width="927" height="617" alt="Capture10" src="https://github.com/user-attachments/assets/3f1fa59f-bcde-4a3d-822e-450ab49ae433" />
+
+<img width="1412" height="709" alt="Capture11" src="https://github.com/user-attachments/assets/5a6b3b33-678e-4a1a-b20f-36d805dabea0" />
+
+<img width="1421" height="447" alt="Capture13" src="https://github.com/user-attachments/assets/432bbbfa-42cd-4755-becd-1dac0a7aaecf" />
+
+************************************************************MANUAL ORACLE DATABASE CREATION**************************************************************
