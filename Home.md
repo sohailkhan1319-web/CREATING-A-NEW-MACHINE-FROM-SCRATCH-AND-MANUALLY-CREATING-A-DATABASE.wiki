@@ -165,8 +165,26 @@ ESC :wq!
 [oracle@localhost dbs]$ cat initprod.ora
 
                                                MOVE THIS FILE INTO THE SHARED FOLDER (/MEDIA/SF_SHARED_FOLDER/)
+
 [oracle@localhost dbs]$ mv initprod.ora /media/sf_Shared_Folder/
 mv: cannot stat ‘/media/sf_Shared_Folder/initprod.ora’: Permission denied
 [oracle@localhost dbs]$ su root
 Password: 
 [root@localhost dbs]# mv initprod.ora /media/sf_Shared_Folder/
+
+                           COPY THE PFILE WITH NEW DATABASE NAME , MOVE THIS FILE INTO THE SHARED FOLDER (/MEDIA/SF_SHARED_FOLDER/)
+
+[root@localhost dbs]# cp orapworcl orapwprod
+[root@localhost dbs]# ll
+total 10380
+-rw-rw----. 1 oracle oinstall     1544 Apr 16 23:14 hc_orcl.dat
+-rwxrwxr-x. 1 oracle oinstall     3079 May 14  2015 init.ora
+-rw-r--r--. 1 oracle oinstall     1117 Apr 21 00:04 initorcl.ora
+-rw-r-----. 1 oracle oinstall       24 Mar 31 12:27 lkORCL
+-rw-r-----. 1 oracle oinstall     2048 Mar 31 12:31 orapworcl
+-rw-r-----. 1 root   root         2048 Apr 21 00:20 orapwprod
+-rw-r-----. 1 oracle oinstall 10600448 Apr 20 12:48 snapcf_orcl.f
+-rw-r-----. 1 oracle oinstall     3584 Apr 20 12:51 spfileorcl.ora
+[root@localhost dbs]# mv orapwprod /media/sf_Shared_Folder/
+
+
