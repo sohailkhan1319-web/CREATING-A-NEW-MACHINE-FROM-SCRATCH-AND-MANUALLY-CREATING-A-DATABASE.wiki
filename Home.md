@@ -74,3 +74,99 @@
 <img width="1421" height="447" alt="Capture13" src="https://github.com/user-attachments/assets/432bbbfa-42cd-4755-becd-1dac0a7aaecf" />
 
 ************************************************************MANUAL ORACLE DATABASE CREATION**************************************************************
+
+                                                    FIRST WE HAVE TO CREATE PFILE FROM ANOTHER MOCHINE
+
+[oracle@localhost ~]$ cat /etc/oratab
+
+# The first and second fields are the system identifier and home
+# directory of the database respectively.  The third field indicates
+# to the dbstart utility that the database should , "Y", or should not,
+# "N", be brought up at system boot time.
+#
+# Multiple entries with the same $ORACLE_SID are not allowed.
+#
+#
+orcl:/u01/app/oracle/product/19.0.0/dbhome_1:N
+
+[oracle@localhost ~]$ cd /u01/app/oracle/product/19.0.0/dbhome_1
+[oracle@localhost dbhome_1]$ ll
+total 128
+drwxrwxr-x.  2 oracle oinstall   102 Mar 31 12:21 addnode
+drwxrwxr-x.  6 oracle oinstall  4096 Apr 17  2019 apex
+drwxrwxr-x.  9 oracle oinstall    93 Apr 17  2019 assistants
+drwxr-xr-x.  2 oracle oinstall  8192 Mar 31 12:22 bin
+drwxr-xr-x.  4 oracle oinstall    30 Mar 31 12:21 cfgtoollogs
+drwxrwxr-x.  4 oracle oinstall    87 Mar 31 12:21 clone
+drwxrwxr-x.  6 oracle oinstall    55 Apr 17  2019 crs
+drwxrwxr-x.  3 oracle oinstall    18 Apr 17  2019 css
+drwxrwxr-x. 11 oracle oinstall  4096 Apr 17  2019 ctx
+drwxrwxr-x.  7 oracle oinstall    71 Apr 17  2019 cv
+drwxrwxr-x.  3 oracle oinstall    20 Apr 17  2019 data
+drwxrwxr-x.  2 oracle oinstall  4096 Apr 16 23:14 dbs
+
+[oracle@localhost dbhome_1]$ cd dbs
+[oracle@localhost dbs]$ ll
+total 10372
+-rw-rw----. 1 oracle oinstall     1544 Apr 16 23:14 hc_orcl.dat
+-rwxrwxr-x. 1 oracle oinstall     3079 May 14  2015 init.ora
+-rw-r-----. 1 oracle oinstall       24 Mar 31 12:27 lkORCL
+-rw-r-----. 1 oracle oinstall     2048 Mar 31 12:31 orapworcl
+-rw-r-----. 1 oracle oinstall 10600448 Apr 20 12:48 snapcf_orcl.f
+-rw-r-----. 1 oracle oinstall     3584 Apr 20 12:51 spfileorcl.ora
+
+                                                                (NEW TERMINAL TO CREATE PFILE FROM SPFILE)
+SQL> show parameter spfile;
+
+NAME				     TYPE	 VALUE
+------------------------------------ ----------- ------------------------------
+spfile				     string	 /u01/app/oracle/product/19.0.0
+						 /dbhome_1/dbs/spfileorcl.ora
+SQL> create pfile='/u01/app/oracle/product/19.0.0/dbhome_1/dbs/initorcl.ora' from spfile;
+
+File created.
+
+                                                  (USE THE OLD TERMINAL TO CHECK WHETHER PFILE HAS BEEN CREATED OR NOT)
+
+[oracle@localhost dbs]$ ll
+total 10376
+-rw-rw----. 1 oracle oinstall     1544 Apr 16 23:14 hc_orcl.dat
+-rwxrwxr-x. 1 oracle oinstall     3079 May 14  2015 init.ora
+-rw-r--r--. 1 oracle oinstall     1117 Apr 21 00:04 initorcl.ora
+-rw-r-----. 1 oracle oinstall       24 Mar 31 12:27 lkORCL
+-rw-r-----. 1 oracle oinstall     2048 Mar 31 12:31 orapworcl
+-rw-r-----. 1 oracle oinstall 10600448 Apr 20 12:48 snapcf_orcl.f
+-rw-r-----. 1 oracle oinstall     3584 Apr 20 12:51 spfileorcl.ora
+
+                                                          COPY THE PFILE WITH NEW DATABASE NAME
+[oracle@localhost dbs]$ cp initorcl.ora initprod.ora
+[oracle@localhost dbs]$ ll
+total 10380
+-rw-rw----. 1 oracle oinstall     1544 Apr 16 23:14 hc_orcl.dat
+-rwxrwxr-x. 1 oracle oinstall     3079 May 14  2015 init.ora
+-rw-r--r--. 1 oracle oinstall     1117 Apr 21 00:04 initorcl.ora
+-rw-r--r--. 1 oracle oinstall     1117 Apr 21 00:06 initprod.ora
+-rw-r-----. 1 oracle oinstall       24 Mar 31 12:27 lkORCL
+-rw-r-----. 1 oracle oinstall     2048 Mar 31 12:31 orapworcl
+-rw-r-----. 1 oracle oinstall 10600448 Apr 20 12:48 snapcf_orcl.f
+-rw-r-----. 1 oracle oinstall     3584 Apr 20 12:51 spfileorcl.ora
+
+[oracle@localhost dbs]$ cat initprod.ora
+
+                                           OPEN NEW FILE IN VI AND REPLACE OLD DATABASE NAME WITH NEW DATABASE NAME
+
+[oracle@localhost dbs]$ vi initprod.ora
+
+ESC - :%s/ORCL/PROD
+      :%s/orcl/prod
+on 1 place we have to change manually by pressing I
+ESC :wq!
+
+[oracle@localhost dbs]$ cat initprod.ora
+
+                                               MOVE THIS FILE INTO THE SHARED FOLDER (/MEDIA/SF_SHARED_FOLDER/)
+[oracle@localhost dbs]$ mv initprod.ora /media/sf_Shared_Folder/
+mv: cannot stat ‘/media/sf_Shared_Folder/initprod.ora’: Permission denied
+[oracle@localhost dbs]$ su root
+Password: 
+[root@localhost dbs]# mv initprod.ora /media/sf_Shared_Folder/
