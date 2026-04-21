@@ -159,7 +159,7 @@ total 10380
 
 ESC - :%s/ORCL/PROD
       :%s/orcl/prod
-on 1 place we have to change manually by pressing I
+on one place we have to change manually by pressing i
 ESC :wq!
 
 [oracle@localhost dbs]$ cat initprod.ora
@@ -187,4 +187,228 @@ total 10380
 -rw-r-----. 1 oracle oinstall     3584 Apr 20 12:51 spfileorcl.ora
 [root@localhost dbs]# mv orapwprod /media/sf_Shared_Folder/
 
+                             OPEN NEW MACHINE AND COPY OR MOVE INITPROD.ORA OR PASSWORD FILE FROM SHARED FOLDER TO DBS LOCATION
 
+[oracle@localhost ~]$ cat /etc/oratab 
+#
+
+
+
+# This file is used by ORACLE utilities.  It is created by root.sh
+# and updated by either Database Configuration Assistant while creating
+# a database or ASM Configuration Assistant while creating ASM instance.
+
+# A colon, ':', is used as the field terminator.  A new line terminates
+# the entry.  Lines beginning with a pound sign, '#', are comments.
+#
+# Entries are of the form:
+#   $ORACLE_SID:$ORACLE_HOME:<N|Y>:
+#
+# The first and second fields are the system identifier and home
+# directory of the database respectively.  The third field indicates
+# to the dbstart utility that the database should , "Y", or should not,
+# "N", be brought up at system boot time.
+#
+# Multiple entries with the same $ORACLE_SID are not allowed.
+#
+#
+[oracle@localhost ~]$ su root
+Password: 
+[root@localhost oracle]# cd /media/sf_Shared_Folder/
+[root@localhost sf_Shared_Folder]# ll
+total 2988004
+-rwxrwx---. 1 root vboxsf       1117 Apr 21 00:16 initprod.ora
+-rwxrwx---. 1 root vboxsf 3059705302 Mar 28 01:01 LINUX.X64_193000_db_home.zip
+-rwxrwx---. 1 root vboxsf       2048 Apr 21 00:20 orapwprod
+[root@localhost sf_Shared_Folder]# cp initprod.ora /u01/app/oracle/product/19.0.0/dbhome_1/dbs/
+[root@localhost sf_Shared_Folder]# cp orapwprod /u01/app/oracle/product/19.0.0/dbhome_1/dbs/
+[root@localhost sf_Shared_Folder]# cd /u01/app/oracle/product/19.0.0/dbhome_1/dbs/
+[root@localhost dbs]# ll
+total 12
+-rwxrwxr-x. 1 oracle oinstall 3079 May 14  2015 init.ora
+-rwxr-x---. 1 root   root     1117 Apr 21 20:34 initprod.ora
+-rwxr-x---. 1 root   root     2048 Apr 21 20:34 orapwprod
+
+                                                   NOW CHANGE OWNER AND MODE OF DBS LOCATION
+
+[root@localhost dbs]# chown -R oracle:oinstall /u01/app/oracle/product/19.0.0/dbhome_1/dbs
+[root@localhost dbs]# chmod -R 775 /u01/app/oracle/product/19.0.0/dbhome_1/dbs
+[root@localhost dbs]# 
+[root@localhost dbs]# ll
+total 12
+-rwxrwxr-x. 1 oracle oinstall 3079 May 14  2015 init.ora
+-rwxrwxr-x. 1 oracle oinstall 1117 Apr 21 20:34 initprod.ora
+-rwxrwxr-x. 1 oracle oinstall 2048 Apr 21 20:34 orapwprod
+
+                                  NOW SWITCH TO THE ORACLE USER AND EDIT /ETC/ORATAB USING VI TO ADD ENVIRONMENT DETAILS
+
+[root@localhost dbs]# su oracle
+[oracle@localhost dbs]$ vi /etc/oratab 
+
+ESC + I -  NOW TYPE DETAILS - prod:/u01/app/oracle/product/19.0.0/dbhome_1:N
+:WQ! FOR SAVE AND EXIT
+
+[oracle@localhost dbs]$ cat /etc/oratab 
+
+# This file is used by ORACLE utilities.  It is created by root.sh
+# and updated by either Database Configuration Assistant while creating
+# a database or ASM Configuration Assistant while creating ASM instance.
+
+# A colon, ':', is used as the field terminator.  A new line terminates
+# the entry.  Lines beginning with a pound sign, '#', are comments.
+#
+# Entries are of the form:
+#   $ORACLE_SID:$ORACLE_HOME:<N|Y>:
+#
+# The first and second fields are the system identifier and home
+# directory of the database respectively.  The third field indicates
+# to the dbstart utility that the database should , "Y", or should not,
+# "N", be brought up at system boot time.
+#
+# Multiple entries with the same $ORACLE_SID are not allowed.
+#
+#
+prod:/u01/app/oracle/product/19.0.0/dbhome_1:N
+(MAKE SURE YOU REMOVE # BEFORE ENTRING VALUES)
+
+                                                CREATE THREE DIRECTORIES FOR CONTROL FILES (1 AND 2) AND ADUMP (CHANGE OWN AND MODE)
+
+[oracle@localhost dbs]$ cat initprod.ora
+prod.__data_transfer_cache_size=0
+prod.__db_cache_size=671088640
+prod.__inmemory_ext_roarea=0
+prod.__inmemory_ext_rwarea=0
+prod.__java_pool_size=33554432
+prod.__large_pool_size=16777216
+prod.__oracle_base='/u01/app/oracle'#ORACLE_BASE set from environment
+prod.__pga_aggregate_target=754974720
+prod.__sga_target=1107296256
+prod.__shared_io_pool_size=50331648
+prod.__shared_pool_size=318767104
+prod.__streams_pool_size=0
+prod.__unified_pga_pool_size=0
+*.audit_file_dest='/u01/app/oracle/admin/prod/adump'
+*.audit_trail='db'
+*.compatible='19.0.0'
+*.control_files='/u01/app/oracle/oradata/PROD/control01.ctl','/u01/app/oracle/fast_recovery_area/PROD/control02.ctl'
+*.db_block_size=8192
+*.db_name='prod'
+*.db_recovery_file_dest='/u01/app/oracle/fast_recovery_area'
+*.db_recovery_file_dest_size=8256m
+*.diagnostic_dest='/u01/app/oracle'
+*.dispatchers='(PROTOCOL=TCP) (SERVICE=prodXDB)'
+*.log_archive_format='%t_%s_%r.dbf'
+*.memory_target=1771m
+*.nls_language='AMERICAN'
+*.nls_territory='AMERICA'
+*.open_cursors=300
+*.processes=300
+*.remote_login_passwordfile='EXCLUSIVE'
+*.undo_retention=1800
+*.undo_tablespace='UNDOTBS1'
+[oracle@localhost dbs]$ mkdir -p /u01/app/oracle/admin/prod/adump
+[oracle@localhost dbs]$ mkdir -p /u01/app/oracle/oradata/PROD
+[oracle@localhost dbs]$ mkdir -p /u01/app/oracle/fast_recovery_area/PROD
+[oracle@localhost dbs]$ cd /u01/app/oracle/
+[oracle@localhost oracle]$ ll
+total 4
+drwxr-xr-x.  3 oracle oinstall   18 Apr 21 21:11 admin
+drwxr-xr-x.  2 oracle oinstall    6 Apr 20 19:39 checkpoints
+drwxrwxr-x. 23 oracle oinstall 4096 Apr 20 19:39 diag
+drwxr-xr-x.  3 oracle oinstall   18 Apr 21 21:13 fast_recovery_area
+drwxr-xr-x.  3 oracle oinstall   18 Apr 21 21:11 oradata
+drwxrwxr-x.  3 oracle oinstall   20 Apr 20 01:49 product
+[oracle@localhost oracle]$ chmod -R 775 /u01
+
+                                                           CREATE ORACLE DATABASE CREATION SCRIPT (CHANGE OWNER/MODE)
+
+[oracle@localhost oracle]$ cd /u01/app/oracle/product/19.0.0/dbhome_1/dbs/
+[oracle@localhost dbs]$ ll
+total 16
+-rw-rw----. 1 oracle oinstall 1544 Apr 21 21:41 hc_prod.dat
+-rwxrwxr-x. 1 oracle oinstall 3079 May 14  2015 init.ora
+-rwxrwxr-x. 1 oracle oinstall 1117 Apr 21 20:34 initprod.ora
+-rwxrwxr-x. 1 oracle oinstall 2048 Apr 21 20:34 orapwprod
+[oracle@localhost dbs]$ vi createdbprod.sql
+
+COPY PASTE THE SCRIPT AND CHANGE OLD NAME TO NEW NAME 
+:%s/ORCL/PROD
+:%s/orcl/prod
+:WQ!
+
+[oracle@localhost dbs]$ cat createdbprod.sql
+CREATE DATABASE prod
+   USER SYS IDENTIFIED BY sys_password
+   USER SYSTEM IDENTIFIED BY system_password
+   LOGFILE GROUP 1 ('/u01/app/oracle/oradata/PROD/redo01.log') SIZE 100M,
+           GROUP 2 ('/u01/app/oracle/oradata/PROD/redo02.log') SIZE 100M,
+           GROUP 3 ('/u01/app/oracle/oradata/PROD/redo03.log') SIZE 100M
+   MAXLOGFILES 5
+   MAXLOGMEMBERS 5
+   MAXLOGHISTORY 1
+   MAXDATAFILES 100
+   CHARACTER SET US7ASCII
+   NATIONAL CHARACTER SET AL16UTF16
+   EXTENT MANAGEMENT LOCAL
+   DATAFILE '/u01/app/oracle/oradata/PROD/system01.dbf' SIZE 325M REUSE
+   SYSAUX DATAFILE '/u01/app/oracle/oradata/PROD/sysaux01.dbf' SIZE 325M REUSE
+   DEFAULT TABLESPACE users
+      DATAFILE '/u01/app/oracle/oradata/PROD/users01.dbf'
+      SIZE 500M REUSE AUTOEXTEND ON MAXSIZE UNLIMITED
+   DEFAULT TEMPORARY TABLESPACE tempts1
+      TEMPFILE '/u01/app/oracle/oradata/PROD/temp01.dbf'
+      SIZE 20M REUSE
+   UNDO TABLESPACE UNDOTBS1
+      DATAFILE '/u01/app/oracle/oradata/PROD/undotbs01.dbf'
+      SIZE 200M REUSE AUTOEXTEND ON MAXSIZE UNLIMITED;
+
+  [oracle@localhost dbs]$ ll
+total 20
+-rw-r--r--. 1 oracle oinstall 1042 Apr 21 22:00 createdbprod.sql
+-rw-rw----. 1 oracle oinstall 1544 Apr 21 21:41 hc_prod.dat
+-rwxrwxr-x. 1 oracle oinstall 3079 May 14  2015 init.ora
+-rwxrwxr-x. 1 oracle oinstall 1117 Apr 21 20:34 initprod.ora
+-rwxrwxr-x. 1 oracle oinstall 2048 Apr 21 20:34 orapwprod
+
+[oracle@localhost dbs]$ chmod -R 775 /u01/app/oracle/product/19.0.0/dbhome_1/dbs
+[oracle@localhost dbs]$ ll
+total 20
+-rwxrwxr-x. 1 oracle oinstall 1042 Apr 21 22:00 createdbprod.sql
+-rwxrwxr-x. 1 oracle oinstall 1544 Apr 21 21:41 hc_prod.dat
+-rwxrwxr-x. 1 oracle oinstall 3079 May 14  2015 init.ora
+-rwxrwxr-x. 1 oracle oinstall 1117 Apr 21 20:34 initprod.ora
+-rwxrwxr-x. 1 oracle oinstall 2048 Apr 21 20:34 orapwprod
+                                                      
+                                                              START THE DATABASE IN NOMOUNT STATE
+
+SQL> startup nomount
+ORACLE instance started.
+
+Total System Global Area 1862268160 bytes
+Fixed Size		    8897792 bytes
+Variable Size		 1124073472 bytes
+Database Buffers	  721420288 bytes
+Redo Buffers		    7876608 bytes
+SQL> 
+
+                                                     RUN THE DATABASE CREATION SCRIPT (createdbprod.sql)
+
+
+SQL> @/u01/app/oracle/product/19.0.0/dbhome_1/dbs/createdbprod.sql
+
+Database created.
+
+                    RUN THE CATALOG AND CATPROC SCRIPTS (CATALOG = DATA DICTIONARY SETUP, CATPROC = STORED PROCEDURES AND SYSTEM PERMISSIONS)
+
+
+SQL> @?/rdbms/admin/catalog.sql	
+
+SQL> @?/rdbms/admin/catproc.sql
+
+SQL> select name,open_mode from v$database;
+
+NAME      OPEN_MODE
+--------- --------------------
+PROD      READ WRITE
+
+1 row selected.
