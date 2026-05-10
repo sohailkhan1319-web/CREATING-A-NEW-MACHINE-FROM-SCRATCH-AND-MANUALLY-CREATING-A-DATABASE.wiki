@@ -398,7 +398,7 @@ SQL> @/u01/app/oracle/product/19.0.0/dbhome_1/dbs/createdbprod.sql
 
 Database created.
 
-                    RUN THE CATALOG AND CATPROC SCRIPTS (CATALOG = DATA DICTIONARY SETUP, CATPROC = STORED PROCEDURES AND SYSTEM PERMISSIONS)
+                    RUN THE CATALOG AND CATPROC SCRIPTS (CATALOG = DATA DICTIONARY SETUP/views, CATPROC = STORED PROCEDURES AND SYSTEM PERMISSIONS)
 
 
 SQL> @?/rdbms/admin/catalog.sql	
